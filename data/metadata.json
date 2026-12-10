@@ -1,16 +1,9 @@
 {
-  "data_origin": "BLS-published series via Federal Reserve FRED (initial historical snapshot)",
-  "verified_reference_as_of_utc": "2026-12-06",
+  "data_origin": "BLS Public Data API",
+  "endpoint": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+  "last_successful_change_utc": "2026-12-10T01:15:17.668062+00:00",
   "latest_reference_month": "2026-11",
-  "historical_months": 26,
+  "historical_months": 47,
   "indicators": 5,
-  "known_missing_month": "2025-10 household-series observations",
-  "latest_snapshot_note": "Initial snapshot uses FRED table data through Nov 2026. Refresh through the BLS API workflow before final submission.",
-  "sources": {
-    "CES0000000001": "https://fred.stlouisfed.org/data/PAYEMS",
-    "LNS14000000": "https://fred.stlouisfed.org/data/UNRATE",
-    "LNS11300000": "https://fred.stlouisfed.org/data/CIVPART",
-    "LNS12300000": "https://fred.stlouisfed.org/data/EMRATIO",
-    "CES0500000003": "https://fred.stlouisfed.org/data/CES0500000003"
-  }
+  "notes": "BLS data are seasonally adjusted and may be revised. Official missing values are blank."
 }
