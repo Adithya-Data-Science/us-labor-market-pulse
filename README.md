@@ -35,7 +35,7 @@ Requirements: Python 3.11+ and internet access only if you want to run the BLS u
    python -m venv .venv
    ```
 
-   Activate it using `.venv\\Scripts\\activate` in **Windows PowerShell** (or `source .venv/bin/activate` on macOS/Linux), then run:
+   Activate it using `.\.venv\Scripts\Activate.ps1` in **Windows PowerShell**, `.venv\Scripts\activate.bat` in Windows Command Prompt, or `source .venv/bin/activate` on macOS/Linux. Then run:
 
    ```bash
    python -m pip install -r requirements.txt
