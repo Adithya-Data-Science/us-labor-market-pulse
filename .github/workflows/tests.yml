@@ -5,6 +5,8 @@ on:
       - 'src/**'
       - 'tests/**'
       - 'requirements.txt'
+      - 'app.py'
+      - '.streamlit/config.toml'
       - '.github/workflows/tests.yml'
   pull_request:
   workflow_dispatch:
