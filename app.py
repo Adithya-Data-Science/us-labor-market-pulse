@@ -216,13 +216,13 @@ with tab_overview:
         st.caption("Total nonfarm jobs · thousands")
         chart=px.line(filtered,x="date",y=VALUE_COLUMNS[0],markers=True,
             labels={"date":"Month",VALUE_COLUMNS[0]:"Thousands of jobs"})
-        st.plotly_chart(key="overview_payroll", polish(chart),theme=None,use_container_width=True,config=PLOT_CONFIG)
+        st.plotly_chart(polish(chart), key="overview_payroll",theme=None,use_container_width=True,config=PLOT_CONFIG)
     with right:
         st.markdown("#### Unemployment rate")
         st.caption("Civilian labor force unemployed · percent")
         chart=px.line(filtered,x="date",y=VALUE_COLUMNS[1],markers=True,
             labels={"date":"Month",VALUE_COLUMNS[1]:"Unemployment rate (%)"})
-        st.plotly_chart(key="overview_unemployment", polish(chart),theme=None,use_container_width=True,config=PLOT_CONFIG)
+        st.plotly_chart(polish(chart), key="overview_unemployment",theme=None,use_container_width=True,config=PLOT_CONFIG)
     left,right=st.columns(2,gap="large")
     with left:
         st.markdown("#### Monthly jobs gained or lost")
@@ -230,13 +230,13 @@ with tab_overview:
         metric=VALUE_COLUMNS[0]+"_mom"
         chart=px.bar(filtered,x="date",y=metric,
             labels={"date":"Month",metric:"Payroll change (thousands)"})
-        st.plotly_chart(key="overview_monthly_change", polish(chart),theme=None,use_container_width=True,config=PLOT_CONFIG)
+        st.plotly_chart(polish(chart), key="overview_monthly_change",theme=None,use_container_width=True,config=PLOT_CONFIG)
     with right:
         st.markdown("#### Hourly earnings")
         st.caption("Average nominal private-sector hourly wage")
         chart=px.line(filtered,x="date",y=VALUE_COLUMNS[4],markers=True,
             labels={"date":"Month",VALUE_COLUMNS[4]:"USD/hour"})
-        st.plotly_chart(key="overview_hourly_earnings", polish(chart),theme=None,use_container_width=True,config=PLOT_CONFIG)
+        st.plotly_chart(polish(chart), key="overview_hourly_earnings",theme=None,use_container_width=True,config=PLOT_CONFIG)
     section("03 / Key takeaways","The latest reading",
         "Descriptive statistics only; no causal conclusions or forecasts are implied.")
     jc,jd,jm=last_month_delta(frame,VALUE_COLUMNS[0])
@@ -260,18 +260,18 @@ with tab_jobs:
         fig = px.line(filtered, x="date", y=VALUE_COLUMNS[0], markers=True,
                       labels={"date": "Month", VALUE_COLUMNS[0]: "Thousands of jobs"})
         fig.update_traces(connectgaps=False)
-        st.plotly_chart(key="jobs_payroll_level", polish(fig), theme=None, use_container_width=True, config=PLOT_CONFIG)
+        st.plotly_chart(polish(fig), key="jobs_payroll_level", theme=None, use_container_width=True, config=PLOT_CONFIG)
         st.subheader("Monthly payroll change")
         st.caption("Changes measured in thousands of jobs versus the preceding calendar month")
         fig = px.bar(filtered, x="date", y=f"{VALUE_COLUMNS[0]}_mom",
                      labels={"date": "Month", f"{VALUE_COLUMNS[0]}_mom": "Job change (thousands)"})
-        st.plotly_chart(key="jobs_monthly_change", polish(fig), theme=None, use_container_width=True, config=PLOT_CONFIG)
+        st.plotly_chart(polish(fig), key="jobs_monthly_change", theme=None, use_container_width=True, config=PLOT_CONFIG)
     if VALUE_COLUMNS[1] in selected:
         st.subheader("Unemployment rate")
         fig = px.line(filtered, x="date", y=VALUE_COLUMNS[1], markers=True,
                       labels={"date": "Month", VALUE_COLUMNS[1]: "Percent"})
         fig.update_traces(connectgaps=False)
-        st.plotly_chart(key="jobs_unemployment", polish(fig), theme=None, use_container_width=True, config=PLOT_CONFIG)
+        st.plotly_chart(polish(fig), key="jobs_unemployment", theme=None, use_container_width=True, config=PLOT_CONFIG)
 
 with tab_wages:
     for metric in VALUE_COLUMNS[2:]:
@@ -281,14 +281,14 @@ with tab_wages:
         fig = px.line(filtered, x="date", y=metric, markers=True,
                       labels={"date": "Month", metric: UNITS[metric]})
         fig.update_traces(connectgaps=False)
-        st.plotly_chart(key=f"workforce_{metric}", polish(fig), theme=None, use_container_width=True, config=PLOT_CONFIG)
+        st.plotly_chart(polish(fig), key=f"workforce_{metric}", theme=None, use_container_width=True, config=PLOT_CONFIG)
     if VALUE_COLUMNS[4] in selected:
         st.subheader("Year-over-year nominal wage growth")
         name = f"{VALUE_COLUMNS[4]}_yoy_pct"
         fig = px.line(filtered, x="date", y=name, markers=True,
                       labels={"date": "Month", name: "Year-over-year growth (%)"})
         fig.update_traces(connectgaps=False)
-        st.plotly_chart(key="workforce_wage_growth", polish(fig), theme=None, use_container_width=True, config=PLOT_CONFIG)
+        st.plotly_chart(polish(fig), key="workforce_wage_growth", theme=None, use_container_width=True, config=PLOT_CONFIG)
 
 with tab_quality:
     st.subheader("Coverage and missing observations")
