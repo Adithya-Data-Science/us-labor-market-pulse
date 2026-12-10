@@ -1,0 +1,41 @@
+name: Update BLS employment data
+on:
+  schedule:
+    - cron: '30 14 1-15 * *'
+    - cron: '30 14 * * 5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bls-monthly-update
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Test data processing
+        run: python -m pytest -q
+      - name: Collect official BLS data and merge revisions
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python -m src.pipeline --output data/labor_market.csv --metadata data/metadata.json
+      - name: Commit only changed data
+        run: |
+          git add data/labor_market.csv data/metadata.json
+          if git diff --cached --quiet; then
+            echo 'No new/revised BLS data.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: refresh official BLS employment series'
+          git push
